@@ -31,5 +31,43 @@ class MainActivity : Activity() {
         }
         setContentView(ScrollView(this).apply { addView(page) })
         label("Cine busca")
+
+        val key = field("Token de leitura TMDB")
+        key.inputType = 129
+        val query = field("Título")
+        val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        action("Pesquisar") {
+            val term = URLEncoder.encode(query.text.toString(), "UTF-8")
+            val token = key.text.toString()
+            val path = if (term.isEmpty()) "movie/popular?language=pt-BR" else "search/movie?language=pt-BR&query=$term"
+            results.removeAllViews()
+            Thread {
+                try {
+                    val conn = URL("https://api.themoviedb.org/3/$path").openConnection()
+                    conn.setRequestProperty("Authorization", "Bearer $token")
+                    conn.connectTimeout = 8000
+                    conn.readTimeout = 8000
+                    val data = JSONObject(conn.getInputStream().bufferedReader().use { it.readText() }).getJSONArray("results")
+                    runOnUiThread {
+                        for (i in 0 until data.length()) {
+                            val item = data.getJSONObject(i)
+                            results.addView(Button(this).apply {
+                                text = item.getString("title")
+                                setOnClickListener {
+                                    android.app.AlertDialog.Builder(this@MainActivity)
+                                        .setTitle(item.getString("title"))
+                                        .setMessage(item.optString("overview")+" • "+item.optDouble("vote_average"))
+                                        .setPositiveButton("Fechar", null).show()
+                                }
+                            })
+                        }
+                    }
+                } catch (e: Exception) {
+                    runOnUiThread { query.error = "Confira a conexão e o token" }
+                }
+            }.start()
+        }
+        page.addView(results)
+        label("Dados de TMDB. Aplicativo independente.")
     }
 }

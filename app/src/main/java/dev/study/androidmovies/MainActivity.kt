@@ -1,13 +1,10 @@
 package dev.study.androidmovies
 
+import dev.study.androidmovies.data.*
+
 import android.app.Activity
 import android.os.Bundle
 import android.widget.*
-import android.graphics.BitmapFactory
-import org.json.JSONArray
-import org.json.JSONObject
-import java.net.URL
-import java.net.URLEncoder
 
 class MainActivity : Activity() {
     private lateinit var page: LinearLayout
@@ -37,26 +34,20 @@ class MainActivity : Activity() {
         val query = field("Título")
         val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         action("Pesquisar") {
-            val term = URLEncoder.encode(query.text.toString(), "UTF-8")
-            val token = key.text.toString()
-            val path = if (term.isEmpty()) "movie/popular?language=pt-BR" else "search/movie?language=pt-BR&query=$term"
+            val term = query.text.toString()
+            val catalog = MovieCatalog(key.text.toString())
             results.removeAllViews()
             Thread {
                 try {
-                    val conn = URL("https://api.themoviedb.org/3/$path").openConnection()
-                    conn.setRequestProperty("Authorization", "Bearer $token")
-                    conn.connectTimeout = 8000
-                    conn.readTimeout = 8000
-                    val data = JSONObject(conn.getInputStream().bufferedReader().use { it.readText() }).getJSONArray("results")
+                    val data = catalog.search(term)
                     runOnUiThread {
-                        for (i in 0 until data.length()) {
-                            val item = data.getJSONObject(i)
+                        for (item in data) {
                             results.addView(Button(this).apply {
-                                text = item.getString("title")
+                                text = item.title
                                 setOnClickListener {
                                     android.app.AlertDialog.Builder(this@MainActivity)
-                                        .setTitle(item.getString("title"))
-                                        .setMessage(item.optString("overview")+" • "+item.optDouble("vote_average"))
+                                        .setTitle(item.title)
+                                        .setMessage(item.overview+" • "+item.rating)
                                         .setPositiveButton("Fechar", null).show()
                                 }
                             })

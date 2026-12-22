@@ -15,3 +15,15 @@ The Android activity owns the screen and events. MovieCatalog lives in the data 
 ## Verification
 
 Compile the app module with SDK 35 and exercise the screen on a device or emulator.
+
+<!-- fluxo -->
+## Fluxo da aplicação
+
+Informe um token de leitura do TMDB e o título para pesquisar. Ao tocar em um resultado, o aplicativo apresenta sinopse e nota. As capturas vão até o preenchimento do título. A consulta externa exige um token válido.
+
+_Capturas da Activity com Robolectric em modo gráfico nativo, API 34._
+
+| Campos da pesquisa | Título preenchido antes da consulta |
+| --- | --- |
+| <img src="docs/fluxo/1.png" width="310" alt="Campos da pesquisa"> | <img src="docs/fluxo/2.png" width="310" alt="Título preenchido antes da consulta"> |
+<!-- /fluxo -->

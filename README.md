@@ -19,11 +19,15 @@ Compile the app module with SDK 35 and exercise the screen on a device or emulat
 <!-- fluxo -->
 ## Fluxo da aplicação
 
-Informe um token de leitura do TMDB e o título para pesquisar. Ao tocar em um resultado, o aplicativo apresenta sinopse e nota. As capturas vão até o preenchimento do título. A consulta externa exige um token válido.
+Digite Cinema e toque em **Pesquisar**. Abra Cinema na Praça para consultar a sinopse e a nota de 8,2. Ao fechar a janela, a lista continua disponível para selecionar outro título.
 
-_Capturas da Activity com Robolectric em modo gráfico nativo, API 34._
+_As capturas mostram a Activity em execução local com Robolectric, API 34. O teste forneceu uma resposta HTTP simulada com filmes fictícios. Para consultar o catálogo real, informe um token de leitura do TMDB._
 
-| Campos da pesquisa | Título preenchido antes da consulta |
+| Formulário de pesquisa | Resultados para Cinema |
 | --- | --- |
-| <img src="docs/fluxo/1.png" width="310" alt="Campos da pesquisa"> | <img src="docs/fluxo/2.png" width="310" alt="Título preenchido antes da consulta"> |
+| <img src="docs/fluxo/1.png" width="310" alt="Formulário de pesquisa"> | <img src="docs/fluxo/2.png" width="310" alt="Resultados para Cinema"> |
+
+**Detalhes do filme selecionado**
+
+<img src="docs/fluxo/3.png" width="440" alt="Diálogo com título, sinopse, avaliação e ação de fechar">
 <!-- /fluxo -->
